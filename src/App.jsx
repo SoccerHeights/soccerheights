@@ -1172,7 +1172,7 @@ export default function App() {
         {(()=>{
           const allGames=teamFilter?season.games.filter(g=>g.h===teamFilter||g.a===teamFilter):season.games;
           const upcoming=allGames.filter(g=>!g.done).sort((a,b)=>{const dd=new Date(a.date)-new Date(b.date);return dd!==0?dd:timeToMin(a.time)-timeToMin(b.time);});
-          const completed=allGames.filter(g=>g.done).sort((a,b)=>{const dd=new Date(b.date)-new Date(a.date);return dd!==0?dd:timeToMin(b.time)-timeToMin(a.time);});
+          const completed=allGames.filter(g=>g.done).sort((a,b)=>{const dd=new Date(a.date)-new Date(b.date);return dd!==0?dd:timeToMin(a.time)-timeToMin(b.time);});
           const upGrp=upcoming.filter(g=>(g.phase||"group")==="group");
           const upPo=upcoming.filter(g=>g.phase==="playoff"&&(isAdmin||g.h));
           const compGrp=completed.filter(g=>(g.phase||"group")==="group");
